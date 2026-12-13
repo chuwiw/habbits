@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Моя програма здоров'я</title>
+<meta name="claude:search" content="Особиста програма зміцнення здоров'я: шість тез і трекери звичок. Вода, розминка з нагадуваннями, сон, харчування, прогулянки та дихальні вправи українською мовою.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* layout: шапка, стрічка вкладок, одна колонка; головна = 6 тез із прогресом за день */
+:root{--bg:#eef4f0;--card:#fff;--fg:#14302a;--muted:#5a726b;--line:#d3e2da;--accent:#0f7a5f;--on:#fff;--water:#1d7fc4;--soft:#e2eee8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a17;--card:#152521;--fg:#e4f1ec;--muted:#93ada5;--line:#27403a;--accent:#4cc9a0;--on:#082019;--water:#55b4f0;--soft:#1d332d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a17;--card:#152521;--fg:#e4f1ec;--muted:#93ada5;--line:#27403a;--accent:#4cc9a0;--on:#082019;--water:#55b4f0;--soft:#1d332d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.25;text-wrap:balance;margin:0 0 8px}
+h1{font-size:clamp(1.35rem,5vw,2rem)} h2{font-size:1.25rem} h3{margin:0 0 8px;font-size:1rem}
+p{margin:0 0 12px} .muted{color:var(--muted);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav a{white-space:nowrap;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.9rem}
+nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--on);border-radius:10px;padding:10px 16px;font-weight:800}
+button.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)} label.f>*{color:var(--fg);font-size:1rem}
+ol.theses{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:t}
+ol.theses li{counter-increment:t}
+ol.theses a{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+ol.theses a:hover{border-color:var(--accent)}
+ol.theses a::before{content:counter(t);grid-row:span 3;font:700 1.5rem Unbounded,sans-serif;color:var(--accent);min-width:1.4em}
+ol.theses b{font-size:1.05rem}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.big{font:700 2.2rem Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.glass{width:120px;height:170px;border:4px solid var(--fg);border-top:0;border-radius:6px 6px 26px 26px;position:relative;overflow:hidden;flex:none}
+.glass i{position:absolute;inset:auto 0 0;height:0;background:var(--water);transition:height .5s}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:.75rem;font-variant-numeric:tabular-nums}
+.week .col{height:100px;display:flex;align-items:flex-end;background:var(--soft);border-radius:8px;overflow:hidden}
+.week .col i{display:block;width:100%;background:var(--accent)}
+.checks{display:grid;gap:8px} .checks label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.circle{width:200px;height:200px;margin:20px auto;border-radius:50%;background:var(--soft);display:grid;place-items:center;position:relative}
+.circle i{position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:.3;transform:scale(.45);transition:transform 4s ease-in-out}
+.circle span{position:relative;font-weight:800;text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--fg);color:var(--bg);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{--c:var(--accent)}
+:root{--water-c:#1d7fc4;--move-c:#e0672b;--sleep-c:#6a57c9;--food-c:#4d9226;--walk-c:#0f8f86;--calm-c:#c4488a}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+#flower{width:220px;max-width:100%;height:auto}
+#flower a{cursor:pointer} #flower .pet{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#flower text{font-size:17px}
+.stats{display:grid;gap:10px}
+.stats b{font:700 1.5rem Unbounded,sans-serif;display:block}
+@media (max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+ol.theses a::before{color:var(--c)} ol.theses .bar i{background:var(--c)} ol.theses a:hover{border-color:var(--c);transform:translateY(-2px)} ol.theses a{transition:transform .2s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.badge{border:1px dashed var(--line);border-radius:12px;padding:12px;text-align:center;font-size:.8rem;color:var(--muted)}
+.badge span{display:block;font-size:1.8rem;filter:grayscale(1);opacity:.4}
+.badge b{display:block;color:var(--fg)}
+.badge.on{border:2px solid var(--accent);background:var(--soft)} .badge.on span{filter:none;opacity:1}
+#coach{background:var(--soft);border-radius:14px;padding:18px;text-align:center;margin-bottom:12px}
+.fx{position:fixed;top:-12px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
+:root{--bg:#f3f1fc;--soft:#e9e6f7;--line:#dcd8ef;--fg:#1f1b3a;--muted:#635e80;--accent:#5b45c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13111f;--card:#1d1a2e;--soft:#2a2642;--line:#353053;--fg:#eeebfb;--muted:#a9a3c6;--accent:#a793ff;--on:#160f33;--water-c:#4fb0ee;--move-c:#ff955c;--sleep-c:#a18ff5;--food-c:#83c95a;--walk-c:#3fc7bb;--calm-c:#ee7cb8}}
+:root[data-theme="dark"]{--bg:#13111f;--card:#1d1a2e;--soft:#2a2642;--line:#353053;--fg:#eeebfb;--muted:#a9a3c6;--accent:#a793ff;--on:#160f33;--water-c:#4fb0ee;--move-c:#ff955c;--sleep-c:#a18ff5;--food-c:#83c95a;--walk-c:#3fc7bb;--calm-c:#ee7cb8}
+header{background:linear-gradient(120deg,#5b45c2,#b83b86 55%,#c2521c);color:#fff;border-radius:22px;padding:20px}
+header .muted{color:#fff;margin:0}
+.seg{display:inline-flex;gap:4px;margin-top:12px;background:#0003;padding:4px;border-radius:12px}
+.seg button{background:transparent;border:0;color:#fff;padding:6px 12px;font-size:.85rem}
+.seg button[aria-pressed="true"]{background:#fff;color:#2b1d6b}
+#water,[data-k=water]{--accent:var(--water-c)} #move,[data-k=move]{--accent:var(--move-c)} #sleep,[data-k=sleep]{--accent:var(--sleep-c)}
+#food,[data-k=food]{--accent:var(--food-c)} #walk,[data-k=walk]{--accent:var(--walk-c)} #calm,[data-k=calm]{--accent:var(--calm-c)}
+nav a[data-k]{border-color:var(--accent)} nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+main section:not(#home) .card{border-top:6px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+ol.theses a{background:color-mix(in srgb,var(--c) 12%,var(--card));border-color:color-mix(in srgb,var(--c) 40%,var(--card))}
+.hero{background:linear-gradient(140deg,color-mix(in srgb,var(--water-c) 16%,var(--card)),var(--card) 50%,color-mix(in srgb,var(--calm-c) 18%,var(--card)))}
+.badge.on:nth-child(3n+2){border-color:var(--calm-c)} .badge.on:nth-child(3n){border-color:var(--move-c)}
+html[data-view=phone] .wrap{max-width:420px}
+html[data-view=phone] .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+@media (min-width:800px){
+ html[data-view=laptop] .wrap{max-width:1120px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px;align-items:start}
+ html[data-view=laptop] .wrap>header,html[data-view=laptop] .wrap>p{grid-column:1/-1}
+ html[data-view=laptop] nav{flex-direction:column;top:calc(env(safe-area-inset-top,0px) + 8px);padding-top:14px}
+ html[data-view=laptop] nav a{border-radius:12px;padding:12px 14px}
+ html[data-view=laptop] ol.theses{grid-template-columns:1fr 1fr}
+ html[data-view=laptop] #home:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ html[data-view=laptop] #home .hero,html[data-view=laptop] #home ol,html[data-view=laptop] #home .card:has(.badges){grid-column:1/-1}
+}
+</style>
+
+<div class="wrap">
+<header><h1>Особиста програма зміцнення здоров'я</h1>
+<p class="muted">Шість щоденних звичок. Оберіть тезу, щоб відкрити трекер. <span id="today"></span></p>
+<div class="seg" role="group" aria-label="Розкладка"><button data-v="phone">📱 Телефон</button><button data-v="laptop">💻 Ноутбук</button></div>
+<p class="muted" id="viewNote" hidden>Екран вузький: розкладку для ноутбука видно на ширшому екрані.</p></header>
+<nav id="nav"></nav>
+
+<main>
+<section id="home">
+  <div class="card hero">
+    <svg id="flower" viewBox="0 0 220 220" role="img" aria-label="Квітка здоров'я: пелюстки ростуть із виконанням звичок"></svg>
+    <div class="stats"><div>Виконано сьогодні<b id="done">0 з 6</b></div>
+      <div>Серія<b id="streak"></b><span class="muted">день зараховано, якщо виконано 3 звички</span></div>
+      <div>Рівень<b id="level"></b><div class="bar"><i id="xpBar"></i></div><span class="muted" id="xp"></span></div></div>
+  </div>
+  <div class="card"><p><b>Мета:</b> зміцнити здоров'я та самопочуття за допомогою простих щоденних дій, які легко відстежувати.</p>
+  <p class="muted">Квітка росте, коли ви виконуєте звички. Натисніть на пелюстку, щоб відкрити трекер.</p></div>
+  <div class="card"><h3>Виклик дня</h3><p id="chText"></p><button id="chBtn" class="alt" aria-pressed="false"></button></div>
+  <ol class="theses" id="theses"></ol>
+  <div class="card"><h3>Досягнення</h3><div class="badges" id="badges"></div></div>
+  <div class="card"><h3>Звіт за тиждень</h3><p class="muted">Готовий текст для презентації проєкту чи щоденника.</p>
+  <p id="report" style="white-space:pre-line"></p><button id="copyBtn">Скопіювати звіт</button></div>
+</section>
+
+<section id="water" hidden>
+  <div class="card"><h2>Водний баланс</h2>
+  <p class="muted">Пийте воду рівномірно протягом дня. Орієнтовна норма для дорослого 1,5–2 л; вона залежить від ваги, спеки та активності.</p>
+  <div class="row" style="gap:24px"><div class="glass"><i id="glassFill"></i></div>
+    <div><div class="big" id="waterNow"></div><p id="waterMsg"></p>
+    <div class="row"><button data-w="200">+200 мл</button><button data-w="300">+300 мл</button><button data-w="500">+500 мл</button><button class="alt" data-w="-200">−200 мл</button></div>
+    <p></p><label class="f">Денна ціль, мл<input type="number" id="waterGoal" min="500" max="4000" step="100"></label></div></div></div>
+  <div class="card"><h3>Останні 7 днів, мл</h3><div class="week" id="waterWeek"></div></div>
+</section>
+
+<section id="move" hidden>
+  <div class="card"><h2>Розминка</h2>
+  <p class="muted">Кожні 30–60 хвилин сидіння вставайте й рухайтеся. Нагадування працює, поки ця сторінка відкрита.</p>
+  <div class="big" id="remClock">--:--</div>
+  <div class="row"><label class="f">Нагадувати кожні<select id="remEvery"><option value="1">1 хв (перевірка)</option><option value="30">30 хв</option><option value="45">45 хв</option><option value="60">60 хв</option></select></label>
+  <button id="remBtn">Увімкнути нагадування</button></div></div>
+  <div class="card"><h3>Комплекс на 3 хвилини</h3>
+  <div id="coach"><div class="big" id="coachSec">3:00</div><p id="coachName">Тренер покаже вправи по черзі.</p><button id="coachBtn">Почати з тренером</button></div><div class="checks">
+  <label><input type="checkbox" class="ex">Повільні нахили голови, 30 с</label>
+  <label><input type="checkbox" class="ex">Кола плечима, 10 разів</label>
+  <label><input type="checkbox" class="ex">Потягування руками вгору, 30 с</label>
+  <label><input type="checkbox" class="ex">Присідання, 10 разів</label>
+  <label><input type="checkbox" class="ex">Гімнастика для очей: дивитися вдалину, 20 с</label></div>
+  <p></p><div class="row"><button id="moveDone">Зарахувати розминку</button><span>Сьогодні: <b id="moveCount"></b> з 4</span></div></div>
+</section>
+
+<section id="sleep" hidden>
+  <div class="card"><h2>Трекер сну</h2>
+  <p class="muted">Дорослим радять 7–9 годин сну, підліткам 8–10. Намагайтеся лягати в один і той самий час.</p>
+  <form id="sleepForm" class="row">
+    <label class="f">Ліг(лягла) спати<input type="time" id="bed" value="23:00" required></label>
+    <label class="f">Прокинувся(лась)<input type="time" id="wake" value="07:00" required></label>
+    <label class="f">Самопочуття<select id="mood"><option>Бадьоро</option><option>Нормально</option><option>Втомлено</option></select></label>
+    <button>Зберегти ніч</button></form>
+  <p></p><p id="sleepMsg"></p></div>
+  <div class="card"><h3>Останні 7 ночей, годин</h3><div class="week" id="sleepWeek"></div></div>
+</section>
+
+<section id="food" hidden>
+  <div class="card"><h2>Збалансоване харчування</h2>
+  <p class="muted">Половина тарілки: овочі та фрукти, чверть: білкові продукти, чверть: крупи. Позначайте виконане за день.</p>
+  <div class="checks" id="foodList"></div></div>
+</section>
+
+<section id="walk" hidden>
+  <div class="card"><h2>Прогулянки на свіжому повітрі</h2>
+  <p class="muted">Мета: щонайменше 30 хвилин ходьби на день. ВООЗ радить дорослим 150–300 хвилин помірної активності на тиждень.</p>
+  <div class="big" id="walkNow"></div><div class="bar"><i id="walkBar"></i></div><p></p>
+  <div class="row"><button data-m="10">+10 хв</button><button data-m="15">+15 хв</button><button data-m="30">+30 хв</button><button class="alt" data-m="-10">−10 хв</button></div></div>
+  <div class="card"><h3>Останні 7 днів, хвилин</h3><div class="week" id="walkWeek"></div></div>
+</section>
+
+<section id="calm" hidden>
+  <div class="card" style="text-align:center"><h2>Спокій і дихання</h2>
+  <p class="muted">«Квадратне дихання»: вдих, пауза, видих, пауза по 4 секунди. 5 кіл займають трохи більше хвилини. Якщо запаморочиться, дихайте як зазвичай.</p>
+  <div class="circle"><i id="orb"></i><span id="phase">Готові?</span></div>
+  <button id="breathBtn">Почати</button>
+  <p></p><p>Практик сьогодні: <b id="calmCount"></b></p></div>
+</section>
+</main>
+<p class="muted" style="margin-top:20px">Записи зберігаються лише в цьому браузері. Програма не замінює консультацію лікаря.</p>
+</div>
+<div id="toast" role="alert" hidden><span>Час розім'ятися! Встаньте й порухайтеся 3 хвилини.</span><button id="toastBtn">До розминки</button></div>
+
+<script>
+const TABS=[["home","Головна"],["water","Вода"],["move","Розминка"],["sleep","Сон"],["food","Харчування"],["walk","Прогулянки"],["calm","Спокій"]];
+const THESES=[
+["water","Достатньо води","Пити воду протягом дня, щоб підтримувати водний баланс і працездатність."],
+["move","Регулярна розминка","Переривати тривале сидіння короткими вправами для спини, шиї та очей."],
+["sleep","Повноцінний сон","Спати 7–9 годин і дотримуватися сталого режиму."],
+["food","Збалансоване харчування","Їсти регулярно, додавати овочі й фрукти, обмежувати солодке."],
+["walk","Рух на свіжому повітрі","Щодня ходити пішки щонайменше 30 хвилин."],
+["calm","Керування стресом","Робити дихальні вправи й паузи без екранів."]];
+const FOOD=["Я поснідав(ла)","Овочі або фрукти щонайменше 3 рази","Білкова їжа (риба, м'ясо, бобові, яйця, молочне)","Без солодких газованих напоїв","Вечеря за 2–3 години до сну"];
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let S={days:{},goal:2000,every:45,next:0};
+try{const x=JSON.parse(localStorage.getItem("health-v1"));if(x&&x.days)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem("health-v1",JSON.stringify(S))}catch(e){}};
+const key=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const day=()=>S.days[key()]??={water:0,moves:0,sleep:null,food:[],walk:0,calm:0};
+const progress=t=>({water:(t.water||0)/S.goal,move:(t.moves||0)/4,sleep:t.sleep?t.sleep.h/7:0,food:(t.food||[]).filter(Boolean).length/FOOD.length,walk:(t.walk||0)/30,calm:t.calm||0});
+const count=t=>Object.values(progress(t)).filter(v=>v>=1).length;
+const ago=i=>{const d=new Date();d.setDate(d.getDate()-i);return S.days[key(d)]||{}};
+const ICON={water:"💧",move:"🤸",sleep:"🌙",food:"🥗",walk:"🚶",calm:"🌸"};
+const CH=["Випийте склянку води одразу після пробудження","Підніміться сходами замість ліфта","Проведіть 30 хвилин перед сном без телефону","Додайте до обіду свіжі овочі","Прогуляйтеся новим маршрутом","Запишіть три речі, за які ви вдячні","Зателефонуйте близькій людині"];
+const chIndex=()=>Math.floor(Date.parse(key())/864e5)%CH.length;
+function streak(){let n=count(ago(0))>=3?1:0;for(let i=1;i<3650&&count(ago(i))>=3;i++)n++;return n}
+function confetti(){for(let i=0;i<50;i++){const e=document.createElement("i");e.className="fx";e.style.cssText=`left:${Math.random()*100}%;background:var(--${Object.keys(ICON)[i%6]}-c);animation-delay:${Math.random()*.4}s`;document.body.append(e);setTimeout(()=>e.remove(),2400)}}
+let before=null;
+function extras(){
+  const t=day(),p=progress(t),done=Object.keys(p).filter(k=>p[k]>=1);
+  if(before&&done.some(k=>!before.includes(k)))confetti();
+  before=done;
+  $("#flower").innerHTML=Object.keys(ICON).map((k,i)=>{const a=i*60,r=a*Math.PI/180,z=.3+.7*Math.min(1,p[k]);
+    return `<a href="#${k}" aria-label="${TABS.find(x=>x[0]===k)[1]}: ${Math.min(100,Math.round(p[k]*100))}%"><g transform="translate(110 110) rotate(${a})"><ellipse cy="-55" rx="30" ry="50" fill="var(--${k}-c)" opacity=".18"/><g class="pet" style="transform:scale(${z})"><ellipse cy="-55" rx="30" ry="50" fill="var(--${k}-c)"/></g></g><text x="${110+66*Math.sin(r)}" y="${116-66*Math.cos(r)}" text-anchor="middle">${ICON[k]}</text></a>`}).join("")+`<circle cx="110" cy="110" r="28" fill="var(--card)" stroke="var(--line)"/><text x="110" y="117" text-anchor="middle" style="font-size:22px">${done.length===6?"🌟":done.length>=3?"😄":done.length?"🙂":"🌱"}</text>`;
+  const all=Object.values(S.days), xp=all.reduce((a,d)=>a+count(d)*10+(d.ch?5:0),0), names=["Паросток","Бутон","Квітка","Дерево","Майстер здоров'я"], l=Math.floor(xp/100);
+  const st=streak();
+  $("#streak").textContent="🔥 "+st+" дн.";
+  $("#level").textContent=(l+1)+". "+names[Math.min(l,4)];
+  $("#xpBar").style.width=(xp%100)+"%";$("#xp").textContent=xp+" балів, до наступного рівня "+(100-xp%100);
+  $("#chText").textContent=CH[chIndex()];
+  $("#chBtn").textContent=t.ch?"✓ Виконано (+5 балів)":"Позначити виконаним";$("#chBtn").setAttribute("aria-pressed",!!t.ch);
+  const B=[["🌱","Перший крок","Виконайте 1 звичку",all.some(d=>count(d)>=1)],["💧","Водохліб","Виконайте норму води",all.some(d=>progress(d).water>=1)],["🌙","Соня","3 ночі по 7+ годин",all.filter(d=>d.sleep&&d.sleep.h>=7).length>=3],["🔥","Тиждень сили","Серія 7 днів",st>=7],["🚶","Мандрівник","150 хв ходьби загалом",all.reduce((a,d)=>a+(d.walk||0),0)>=150],["🌟","Ідеальний день","Усі 6 звичок",all.some(d=>count(d)===6)]];
+  $("#badges").innerHTML=B.map(([i,n,h,on])=>`<div class="badge${on?" on":""}"><span>${i}</span><b>${n}</b>${on?"Отримано":h}</div>`).join("");
+  const w=[0,1,2,3,4,5,6].map(ago), sum=f=>w.reduce((a,d)=>a+(+f(d)||0),0), nights=w.filter(d=>d.sleep);
+  $("#report").textContent=`Мої 7 днів:\n💧 Вода: ${(sum(d=>d.water)/1000).toFixed(1)} л\n🤸 Розминок: ${sum(d=>d.moves)}\n🌙 Середній сон: ${nights.length?(sum(d=>d.sleep&&d.sleep.h)/nights.length).toFixed(1)+" год":"немає записів"}\n🚶 Ходьба: ${sum(d=>d.walk)} хв\n🌸 Дихальних практик: ${sum(d=>d.calm)}\n🔥 Серія: ${st} дн.`;
+}
+const pct=(a,b)=>Math.min(100,Math.round(a/b*100))+"%";
+
+function week(el,val,max,fmt){
+  el.innerHTML="";
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=+val(S.days[key(d)]||{})||0;
+    const c=document.createElement("div");
+    c.innerHTML=`<div>${v?fmt(v):"–"}</div><div class="col"><i style="height:${pct(v,max)}"></i></div><div>${d.toLocaleDateString("uk-UA",{weekday:"short"})}</div>`;el.append(c)}
+}
+function render(){
+  const t=day();
+  const prog=progress(t),n=count(t);
+  for(const k in prog)$("#p-"+k).style.width=pct(prog[k],1);
+  $("#done").textContent=n+" з 6";extras();
+  $("#waterNow").textContent=t.water+" мл";$("#glassFill").style.height=pct(t.water,S.goal);
+  $("#waterMsg").textContent=t.water>=S.goal?"Ціль на сьогодні виконано!":"Залишилося "+(S.goal-t.water)+" мл";
+  week($("#waterWeek"),d=>d.water,S.goal,v=>v);
+  $("#moveCount").textContent=t.moves;
+  $("#sleepMsg").textContent=t.sleep?`Минула ніч: ${t.sleep.h.toFixed(1)} год, самопочуття: ${t.sleep.mood.toLowerCase()}. ${t.sleep.h<7?"Спробуйте сьогодні лягти раніше.":t.sleep.h>9?"Це довше за звичну норму для дорослих.":"Чудовий результат!"}`:"Сьогоднішню ніч ще не записано.";
+  week($("#sleepWeek"),d=>d.sleep&&d.sleep.h,10,v=>v.toFixed(1));
+  $$("#foodList input").forEach((c,i)=>c.checked=!!t.food[i]);
+  $("#walkNow").textContent=t.walk+" / 30 хв";$("#walkBar").style.width=pct(t.walk,30);
+  week($("#walkWeek"),d=>d.walk,60,v=>v);
+  $("#calmCount").textContent=t.calm;
+  $("#remBtn").textContent=S.next?"Вимкнути нагадування":"Увімкнути нагадування";
+  $("#today").textContent="Сьогодні "+new Date().toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+".";
+}
+const commit=()=>{save();render()};
+
+$("#nav").innerHTML=TABS.map(([id,n])=>`<a href="#${id}" data-k="${id}">${n}</a>`).join("");
+$("#theses").innerHTML=THESES.map(([id,h,p])=>`<li style="--c:var(--${id}-c)"><a href="#${id}"><b>${ICON[id]} ${h}</b><span class="muted">${p}</span><div class="bar"><i id="p-${id}"></i></div></a></li>`).join("");
+$("#foodList").innerHTML=FOOD.map(f=>`<label><input type="checkbox">${f}</label>`).join("");
+function route(){
+  const id=TABS.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):"home";
+  TABS.forEach(([t])=>$("#"+t).hidden=t!==id);
+  $$("#nav a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+}
+addEventListener("hashchange",route);
+
+$$("[data-w]").forEach(b=>b.onclick=()=>{const t=day();t.water=Math.max(0,t.water+ +b.dataset.w);commit()});
+$("#waterGoal").value=S.goal;
+$("#waterGoal").onchange=e=>{S.goal=Math.min(4000,Math.max(500,+e.target.value||2000));e.target.value=S.goal;commit()};
+$$("[data-m]").forEach(b=>b.onclick=()=>{const t=day();t.walk=Math.max(0,t.walk+ +b.dataset.m);commit()});
+$("#foodList").onchange=()=>{day().food=[...$$("#foodList input")].map(c=>c.checked);commit()};
+$("#sleepForm").onsubmit=e=>{e.preventDefault();
+  const m=v=>{const[h,n]=v.split(":");return +h*60+ +n};
+  const mins=(m($("#wake").value)-m($("#bed").value)+1440)%1440;
+  day().sleep={h:mins/60,mood:$("#mood").value};commit()};
+$("#moveDone").onclick=()=>{day().moves++;$$(".ex").forEach(c=>c.checked=false);commit()};
+
+let audio;
+function beep(){try{const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(audio.currentTime+.5)}catch(e){}}
+$("#remEvery").value=S.every;
+const arm=()=>S.next=Date.now()+S.every*60000;
+$("#remEvery").onchange=e=>{S.every=+e.target.value;if(S.next)arm();commit();tick()};
+$("#remBtn").onclick=()=>{try{audio??=new AudioContext();audio.resume()}catch(e){}
+  if(S.next){S.next=0;$("#toast").hidden=true}else arm();commit();tick()};
+function tick(){
+  if(S.next&&Date.now()>=S.next){$("#toast").hidden=false;beep();arm();save()}
+  const s=S.next?Math.max(0,Math.ceil((S.next-Date.now())/1000)):S.every*60;
+  $("#remClock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+$("#toastBtn").onclick=()=>{$("#toast").hidden=true;location.hash="move"};
+
+let breath=null;
+function stopBreath(msg){clearInterval(breath);breath=null;$("#orb").style.transform="scale(.45)";$("#phase").textContent=msg;$("#breathBtn").textContent="Почати"}
+$("#breathBtn").onclick=()=>{
+  if(breath)return stopBreath("Зупинено");
+  const P=[["Вдих",1],["Затримка",1],["Видих",.45],["Пауза",.45]];let s=0;
+  const step=()=>{if(s>=80){stopBreath("Готово!");day().calm++;commit();return}
+    const [n,z]=P[Math.floor(s/4)%4];$("#orb").style.transform=`scale(${z})`;$("#phase").textContent=n+" "+(4-s%4);s++};
+  $("#breathBtn").textContent="Зупинити";step();breath=setInterval(step,1000)};
+
+$("#chBtn").onclick=()=>{const t=day();t.ch=!t.ch;if(t.ch)confetti();commit()};
+$("#copyBtn").onclick=()=>{const b=$("#copyBtn"),sel=()=>{getSelection().selectAllChildren($("#report"));b.textContent="Текст виділено, скопіюйте його"};
+  try{navigator.clipboard.writeText($("#report").textContent).then(()=>b.textContent="Скопійовано",sel)}catch(e){sel()}};
+let coach=null;
+function stopCoach(msg){clearInterval(coach);coach=null;$("#coachName").textContent=msg;$("#coachSec").textContent="3:00";$("#coachBtn").textContent="Почати з тренером"}
+$("#coachBtn").onclick=()=>{
+  if(coach)return stopCoach("Зупинено.");
+  try{audio??=new AudioContext();audio.resume()}catch(e){}
+  const names=[...$$(".ex")].map(c=>c.parentElement.textContent.split(",")[0]);let s=0;
+  const step=()=>{if(s>=180){stopCoach("Чудово! Розминку зараховано.");day().moves++;confetti();beep();commit();return}
+    const i=Math.floor(s/36);if(s%36===0)beep();
+    $("#coachName").textContent=`${i+1} з 5: ${names[i]}`;$("#coachSec").textContent=(36-s%36)+" с";s++};
+  $("#coachBtn").textContent="Зупинити";step();coach=setInterval(step,1000)};
+function view(v){document.documentElement.dataset.view=v;$$("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("#viewNote").hidden=!(v==="laptop"&&innerWidth<800)}
+$$("[data-v]").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;save();view(S.view)});
+view(S.view||(innerWidth>=800?"laptop":"phone"));
+addEventListener("resize",()=>view(document.documentElement.dataset.view));
+let shown=key();
+setInterval(()=>{tick();if(key()!==shown){shown=key();before=null;$$(".ex").forEach(c=>c.checked=false);render()}},1000);
+route();render();tick();
+</script>
+</body></html>
